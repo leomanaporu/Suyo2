@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm Really Sorry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --text: #2d2520;
+      --muted: #6e6259;
+      --accent: #c97b63;
+      --accent-soft: #f5e6e0;
+      --border: #e8ddd3;
+      --shadow: 0 20px 50px rgba(45, 37, 32, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 40px 20px 80px;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 48px 36px 36px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+    }
+
+    .eyebrow {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .hero-img-wrap {
+      max-width: 420px;
+      margin: 0 auto 24px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .quote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Body sections */
+    .section {
+      padding: 40px 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 16px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Realization grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .mini-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .mini-card h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .mini-card p {
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* Cozy section */
+    .cozy-row {
+      display: block;
+    }
+
+    .cozy-img-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .cozy-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive options */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .option-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .option-btn .check {
+      font-size: 1.1rem;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .option-btn.selected .check {
+      opacity: 1;
+    }
+
+    .reply-note {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 500;
+      min-height: 22px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 36px;
+      background: #fffdf9;
+    }
+
+    .signature {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: var(--text);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .hero, .section, .footer {
+        padding: 28px 22px;
+      }
+      .cozy-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <article class="card">
+      <!-- Hero -->
+      <header class="hero">
+        <div class="eyebrow">To my babygirl sugar plum plum, Brianne Ashley G. Sta Ana 🥺</div>
+        <h1>Sorry po baby ko :<</h1>
+        <p class="quote">Sorry po at nadagdagan nanaman po ako ng kasalanan sayo</p>
+      </header>
+
+      <!-- Heartfelt Note -->
+      <section class="section">
+        <h2>Baby.</h2>
+        <p>
+          Sobrang sorry talaga for <span class="highlight">making you upset sa nangyari last time nung magkasama po tayo</span>.
+          Di mo deserve yun, and alam ko naman na kasalanan ko yun wala po me excuses.
+        </p>
+
+        <div class="grid">
+          <div class="mini-card">
+            <h3>My Bad po Baby</h3>
+            <p>Dahil nag memessage ako kay meta without thinking nanaman kung ano po yung mararamdaman mo, kahit pa sabihin kong nagpapapansin lang ako</p>
+          </div>
+          <div class="mini-card">
+            <h3>Im Really Sorry po</h3>
+            <p>Im really sorry po baby, super sorry po, hindi po basta gusto ko lang na matapos yung away natin and ayoko talaga na ako yung reason bakit ka badtrip or sad.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Make it up to her -->
+      <section class="section">
+        <div class="cozy-row">
+          <div>
+            <h2>Sana po makasama kita bukas (if hindi kami aalis sa 31 Morning) </h2>
+            
+            <div class="options" id="options">
+              <button class="option-btn" type="button" data-msg="Otw na with your fave coffee &amp; dessert, wag ka na magalit pls.">
+                <span>Gala po sana tayo SM then foodcourt hehe</span>
+                <span class="check">✓</span>
+              </button>
+              <button class="option-btn" type="button" data-msg="G! Dinner or movie night, ikaw boss—lahat ng gusto mo.">
+                <span>Punta somewhere else basta foodtrip parin, or kahit anong gusto mo hehe</span>
+                <span class="check">✓</span>
+              </button>
+              <button class="option-btn" type="button" data-msg="Okayy, take your time. Nandito lang ako naghihintay sayo 🥺">
+                <span>Basta ikaw po masusunod, ikaw po ang baby boss ko</span>
+                <span class="check">✓</span>
+              </button>
+            </div>
+            <div class="reply-note" id="replyNote"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>Miss na kita, miss na miss po baby. Nandito lang ako pag gusto mo po magrant tungkol sa ugali ko, or sa bahay niyo. This time nakikinig na po talaga ako .</p>
+        <div class="signature">Love, Leo</div>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.option-btn');
+    const replyNote = document.getElementById('replyNote');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        replyNote.textContent = btn.dataset.msg;
+      });
+    });
+  </script>
+</body>
+</html>
