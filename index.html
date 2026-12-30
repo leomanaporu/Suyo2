@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry po babygirl ko</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --text: #2d2520;
+      --muted: #6e6259;
+      --accent: #c97b63;
+      --accent-soft: #f5e6e0;
+      --border: #e8ddd3;
+      --shadow: 0 20px 50px rgba(45, 37, 32, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 40px 20px 80px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Photo Fountain Background */
+    .fountain-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 50;
+    }
+
+    .fountain-photo {
+      position: absolute;
+      bottom: -140px;
+      width: 96px;
+      height: 120px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid #fff;
+      box-shadow: 0 10px 25px rgba(45, 37, 32, 0.14);
+      opacity: 0;
+      animation: fountainUp var(--dur, 7s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes fountainUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(var(--rot-start, -8deg)) scale(0.75);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.72;
+      }
+      38% {
+        opacity: 0.72;
+      }
+      65% {
+        transform: translateY(-65vh) translateX(var(--drift, 25px)) rotate(var(--rot-mid, 6deg)) scale(0.95);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(-105vh) translateX(var(--drift-end, 45px)) rotate(var(--rot-end, 12deg)) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 48px 36px 40px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+    }
+
+    .eyebrow {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 28px;
+    }
+
+    .hero-img-wrap {
+      max-width: 360px;
+      margin: 0 auto 24px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid #fff;
+      box-shadow: 0 18px 40px rgba(201, 123, 99, 0.18), 0 4px 12px rgba(45, 37, 32, 0.08);
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .quote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Body sections */
+    .section {
+      padding: 40px 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 16px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Beauty Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      box-shadow: 0 10px 25px rgba(45, 37, 32, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(201, 123, 99, 0.16);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .photo-caption {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: #fffdf9;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-style: italic;
+    }
+
+    /* Realization grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .mini-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .mini-card h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .mini-card p {
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* Interactive options */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .option-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .option-btn .check {
+      font-size: 1.1rem;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .option-btn.selected .check {
+      opacity: 1;
+    }
+
+    .reply-note {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 500;
+      min-height: 22px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 36px;
+      background: #fffdf9;
+    }
+
+    .signature {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: var(--text);
+      margin-top: 8px;
+    }
+
+    /* Floating Top-Right Music Player */
+    .entry-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(45, 37, 32, 0.82);
+      text-align: center;
+      color: #fff;
+    }
+
+    .entry-screen[hidden] {
+      display: none;
+    }
+
+    .entry-content {
+      max-width: 420px;
+    }
+
+    .entry-content p {
+      color: rgba(255, 255, 255, 0.82);
+      margin: 0 0 20px;
+    }
+
+    .enter-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 26px;
+      background: var(--accent);
+      color: #fff;
+      font: 600 1rem 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    .enter-btn:hover {
+      background: #b86a52;
+    }
+
+    .music-player {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px 8px 10px;
+      box-shadow: 0 10px 30px rgba(45, 37, 32, 0.1);
+    }
+
+    .play-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.06);
+      background: #b86a52;
+    }
+
+    .track-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .track-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .track-artist {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .music-player {
+        top: 12px;
+        right: 12px;
+        padding: 6px 12px 6px 8px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero, .section, .footer {
+        padding: 28px 20px;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-img-wrap img {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="entry-screen" id="entryScreen">
+    <div class="entry-content">
+      <p>May gusto lang akong sabihin sa'yo...</p>
+      <button class="enter-btn" id="enterBtn" type="button">Enter</button>
+    </div>
+  </div>
+
+  <div class="music-player">
+    <button class="play-btn" id="playBtn" type="button" aria-label="Play or pause music">▶</button>
+    <div class="track-info">
+      <span class="track-title">Bumalik Ka Na Sa'kin</span>
+      <span class="track-artist">Silent Sanctuary</span>
+    </div>
+    <audio id="bgMusic" src="audio/bumalik.mp3" loop preload="auto"></audio>
+  </div>
+
+  <div class="fountain-layer" id="fountainLayer" aria-hidden="true"></div>
+
+  <main class="container">
+    <article class="card">
+      <!-- Hero -->
+      <header class="hero">
+        <div class="eyebrow">To my prettiest babygirl, Brianne Ashley G. Sta Ana 🥺</div>
+        <h1>Sorry po baby</h1>
+        <p class="quote">Sorry po at nadagdagan nanaman po yung mga kasalanan ko po sayo.</p>
+      </header>
+
+      <!-- Heartfelt Note -->
+      <section class="section">
+        <h2>Sorry po</h2>
+        <p>
+          Sobrang sorry talaga for <span class="highlight">making you upset, at satingin mo tuloy may mga iba akong kaya na sayo po is hindi ko magawa</span>.
+          Di mo deserve yun, and alam ko naman na kasalanan ko yun wala pong excuses.
+        </p>
+
+        <div class="grid">
+          <div class="mini-card">
+            <h3>Sorry po</h3>
+            <p>Dahil nag chat nanaman po ako kay META ng mga rants ko, at sarili ko lang nanaman yung inisip ko, at hindi yung mararamdaman mo pag nakita mo po yon</p>
+          </div>
+          <div class="mini-card">
+            <h3>Im really really really sorry baby</h3>
+            <p>Kasi feeling mo tuloy, less ikaw sa mga nakilala kong babae, and ayoko talaga na ako yung reason bakit ka badtrip or sad.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Make it up to her -->
+      <section class="section">
+        <div>
+          <h2>Sorry po baby</h2>
+
+          <div class="options" id="options">
+            <button class="option-btn" type="button" data-msg="Otw na with your fave food &amp; dessert, wag ka na magalit pls.">
+              <span>Alis po tayo sa 31 Morning if hindi po kami luluwas to celebrate new year sa manila</span>
+              <span class="check">✓</span>
+            </button>
+            <button class="option-btn" type="button" data-msg="G! Dinner or movie night, ikaw boss—lahat ng gusto mo.">
+              <span>SM Window shopping, tapos eat sa foodcourt hehe</span>
+              <span class="check">✓</span>
+            </button>
+            <button class="option-btn" type="button" data-msg="Okayy, take your time. Nandito lang ako naghihintay sayo 🥺">
+              <span>Punta kahit saan, or babytime</span>
+              <span class="check">✓</span>
+            </button>
+          </div>
+          <div class="reply-note" id="replyNote"></div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>Sorry po baby, dahil pa ulit ulit nalang tayong nagaaway dahil sa ugali ko, pero sana wag mong isipin na hindi ko kayang gawin yung mga nagawa ko para sa iba, cause you are thousand miles away from them, youre the greatest wife i've ever met. Im sorry po ulit baby</p>
+        <div class="signature">Love, Leonardson</div>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.option-btn');
+    const replyNote = document.getElementById('replyNote');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        replyNote.textContent = btn.dataset.msg;
+      });
+    });
+
+    const playBtn = document.getElementById('playBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const trackArtist = document.querySelector('.track-artist');
+    const entryScreen = document.getElementById('entryScreen');
+    const enterBtn = document.getElementById('enterBtn');
+
+    function playMusic() {
+      bgMusic.play().then(() => {
+        playBtn.textContent = '⏸';
+        trackArtist.textContent = 'Silent Sanctuary';
+      }).catch(() => {
+        playBtn.textContent = '▶';
+        trackArtist.textContent = 'Music could not be loaded';
+      });
+    }
+
+    enterBtn.addEventListener('click', () => {
+      entryScreen.hidden = true;
+      playMusic();
+    });
+
+    playBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (bgMusic.paused) {
+        playMusic();
+      } else {
+        bgMusic.pause();
+        playBtn.textContent = '▶';
+      }
+    });
+
+    // Photo fountain from the ground
+    const fountainLayer = document.getElementById('fountainLayer');
+    const herPhotos = [
+      'images/her/2.PNG',
+      'images/her/3.PNG',
+      'images/her/481132256_1839138303607741_571176317210635871_n.jpg',
+      'images/her/481668217_1839138273607744_7023385631669505326_n.jpg',
+      'images/her/b1d4013b-a79d-4889-bca0-728fccbd17a9.jpg'
+    ];
+
+    for (let i = 0; i < 6; i++) {
+      const img = document.createElement('img');
+      img.src = herPhotos[i % herPhotos.length];
+      img.className = 'fountain-photo';
+      const isLeft = i % 2 === 0;
+      img.style.left = isLeft ? `${2 + (i * 4) % 12}%` : `${82 + (i * 4) % 12}%`;
+      img.style.setProperty('--dur', `${11 + (i % 3) * 2}s`);
+      img.style.setProperty('--delay', `${(i * 1.8).toFixed(2)}s`);
+      img.style.setProperty('--drift', `${(i % 2 === 0 ? 1 : -1) * (20 + (i % 3) * 15)}px`);
+      img.style.setProperty('--drift-end', `${(i % 2 === 0 ? 1 : -1) * (40 + (i % 3) * 20)}px`);
+      img.style.setProperty('--rot-start', `${(i % 2 === 0 ? -1 : 1) * 8}deg`);
+      img.style.setProperty('--rot-mid', `${(i % 2 === 0 ? 1 : -1) * 6}deg`);
+      img.style.setProperty('--rot-end', `${(i % 2 === 0 ? 1 : -1) * 14}deg`);
+      fountainLayer.appendChild(img);
+    }
+  </script>
+</body>
+</html>
